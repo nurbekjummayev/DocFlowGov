@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  onlyoffice:
+    image: onlyoffice/documentserver:latest
+    container_name: decisionflow-onlyoffice
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${ONLYOFFICE_PORT}:80"
+    volumes:
+      - ./data:/var/www/onlyoffice/Data
+      - ./logs:/var/log/onlyoffice
+      # Mount custom plugins
+      - ../public/plugins/section-creator:/var/www/onlyoffice/documentserver/sdkjs-plugins/section-creator
+    extra_hosts:
+      - "docflowgov.test:host-gateway"

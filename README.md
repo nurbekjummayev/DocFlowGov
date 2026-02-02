@@ -1,59 +1,204 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+DecisionFlow (DocFlowGov)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+DecisionFlow is an internal government document drafting system designed to streamline the process of creating, reviewing, and finalizing official decisions, regulations, and attachments (nizom, ilova).
 
-## About Laravel
+The system focuses on real Word (.docx) documents, collaborative editing, and section-based responsibility assignment using ONLYOFFICE.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+🎯 Project Goal
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+To prove (MVP) that:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Government decisions can be drafted collaboratively
 
-## Learning Laravel
+Each decision can contain multiple attachments (Word documents)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Sections (bands) inside Word documents can be selected and assigned
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The process is transparent, auditable, and user-friendly
 
-## Laravel Sponsors
+This project is process-first, not feature-heavy.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+🧩 Core Concepts
 
-### Premium Partners
+Decision – a single government decision (qaror)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Attachment – a Word document linked to a decision (nizom, ilova)
 
-## Contributing
+Section – a logical part of a document (band / modda), created by selecting text inside Word
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+ONLYOFFICE – used as the document editor (self-hosted)
 
-## Code of Conduct
+🛠 Tech Stack
+Backend
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+PHP 8.4
 
-## Security Vulnerabilities
+Laravel 12
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Filament v3 (admin & internal UI)
 
-## License
+Laravel Herd (local development)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Document Editor
+
+ONLYOFFICE Document Server (Docker)
+
+Frontend
+
+Blade templates
+
+Vanilla JavaScript (ONLYOFFICE Plugin API)
+
+No React / Vue (intentionally)
+
+📦 Project Structure (Simplified)
+DocFlowGov/
+├── app/
+├── config/
+├── database/
+├── onlyoffice/           # ONLYOFFICE Docker setup
+│   ├── data/
+│   ├── logs/
+│   ├── docker-compose.yml
+│   ├── .env
+│   └── .gitignore
+├── resources/
+│   └── views/
+│       └── attachments/
+│           └── editor.blade.php
+├── routes/
+├── storage/
+└── README.md
+
+🚀 Features (MVP)
+✅ Implemented
+
+Decision creation
+
+Attachment creation
+
+Opening .docx attachments in ONLYOFFICE
+
+ONLYOFFICE + Laravel JWT integration
+
+Admin panel for ONLYOFFICE
+
+Docker-based ONLYOFFICE setup
+
+🚧 In Progress
+
+Section creation by selecting text inside Word
+
+Section storage in Laravel
+
+Section highlighting and bookmarks
+
+Simple section assignment
+
+❌ Out of Scope (for MVP)
+
+Automatic heading parsing
+
+Advanced permissions
+
+Real-time collaboration rules
+
+Electronic signature
+
+Publishing to Lex.uz
+
+🧠 How Section Creation Works (Concept)
+
+User opens a Word document (attachment)
+
+User selects text inside ONLYOFFICE editor
+
+Custom ONLYOFFICE plugin is used:
+
+Reads selected text
+
+Sends it to Laravel API
+
+Laravel creates a Section record
+
+The plugin:
+
+Adds bookmarks to the document
+
+Highlights the selected text
+
+This approach preserves Word compatibility and ensures long-term document integrity.
+
+🐳 ONLYOFFICE Setup (Local)
+
+ONLYOFFICE runs separately via Docker.
+
+cd onlyoffice
+docker compose up -d
+
+
+Access:
+
+Editor / Welcome: http://localhost:8081
+
+Admin Panel: http://localhost:8081/admin
+
+Health Check: http://localhost:8081/healthcheck
+
+🔐 Environment Variables
+Laravel (.env)
+ONLYOFFICE_URL=http://localhost:8081
+ONLYOFFICE_JWT_SECRET=decisionflow_secret_key
+
+ONLYOFFICE (onlyoffice/.env)
+ONLYOFFICE_PORT=8081
+JWT_ENABLED=true
+JWT_SECRET=decisionflow_secret_key
+JWT_HEADER=Authorization
+JWT_IN_BODY=true
+
+👥 Intended Users
+
+Government moderators (decision owners)
+
+Department specialists (contributors)
+
+Internal reviewers
+
+This system is not public-facing.
+
+🧪 MVP Philosophy
+
+The goal of this MVP is not perfection,
+but to validate that the workflow is usable by real government employees.
+
+Feedback from users drives further development.
+
+📌 Roadmap (High-Level)
+
+Section selection inside Word
+
+Section assignment to users
+
+Section comments and suggestions
+
+Section status (draft / review / final)
+
+Audit log
+
+Export-ready final documents
+
+⚖️ Notes
+
+Word compatibility is a strict requirement
+
+All documents remain valid .docx files
+
+No proprietary formats are introduced
+
+Designed for long-term government use
+
+📄 License
+
+Internal project.
+Usage and distribution are restricted.

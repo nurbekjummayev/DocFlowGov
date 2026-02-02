@@ -1,0 +1,34 @@
+{
+    "name": "Section Creator",
+    "nameLocale": {
+        "ru": "Создание секций",
+        "uz": "Bo'lim yaratish"
+    },
+    "guid": "asc.{7C5D2254-B86B-4E42-8F6F-001B2FF0E2A1}",
+    "version": "1.0.0",
+    "baseUrl": "",
+    "variations": [
+        {
+            "description": "Create sections from selected text",
+            "url": "plugin.js",
+            "icons": ["resources/icon.svg"],
+            "isViewer": false,
+            "EditorsSupport": ["word"],
+            "isVisual": true,
+            "isModal": true,
+            "isInsideMode": false,
+            "initDataType": "text",
+            "initOnSelectionChanged": true,
+            "buttons": [
+                {
+                    "text": "Create Section",
+                    "primary": true
+                },
+                {
+                    "text": "Cancel",
+                    "primary": false
+                }
+            ]
+        }
+    ]
+}
