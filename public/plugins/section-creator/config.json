@@ -1,16 +1,20 @@
 {
-    "name": "Section Creator",
+    "name": "Topshiriq yaratish",
     "nameLocale": {
-        "ru": "Создание секций",
-        "uz": "Bo'lim yaratish"
+        "ru": "Создать задание",
+        "en": "Create Task"
     },
     "guid": "asc.{7C5D2254-B86B-4E42-8F6F-001B2FF0E2A1}",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "baseUrl": "",
     "variations": [
         {
-            "description": "Create sections from selected text",
-            "url": "plugin.js",
+            "description": "Tanlangan matndan topshiriq yaratish",
+            "descriptionLocale": {
+                "ru": "Создать задание из выделенного текста",
+                "en": "Create task from selected text"
+            },
+            "url": "index.html",
             "icons": ["resources/icon.svg"],
             "isViewer": false,
             "EditorsSupport": ["word"],
@@ -19,13 +23,22 @@
             "isInsideMode": false,
             "initDataType": "text",
             "initOnSelectionChanged": true,
+            "size": [420, 520],
             "buttons": [
                 {
-                    "text": "Create Section",
+                    "text": "Yaratish",
+                    "textLocale": {
+                        "ru": "Создать",
+                        "en": "Create"
+                    },
                     "primary": true
                 },
                 {
-                    "text": "Cancel",
+                    "text": "Bekor qilish",
+                    "textLocale": {
+                        "ru": "Отмена",
+                        "en": "Cancel"
+                    },
                     "primary": false
                 }
             ]

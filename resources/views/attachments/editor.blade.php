@@ -28,6 +28,7 @@
         // Configure the Section Creator plugin
         window.SectionCreatorConfig = {
             apiUrl: '{{ url("/api/attachments") }}',
+            usersApiUrl: '{{ url("/api/users") }}',
             attachmentId: {{ $attachment->id }}
         };
 
@@ -38,6 +39,16 @@
             // User can access it via Plugins tab in the editor
 
             new DocsAPI.DocEditor('editor-container', config);
+
+            // Listen for plugin config requests via postMessage
+            window.addEventListener('message', function(event) {
+                if (event.data && event.data.type === 'getSectionCreatorConfig') {
+                    event.source.postMessage({
+                        type: 'sectionCreatorConfig',
+                        config: window.SectionCreatorConfig
+                    }, '*');
+                }
+            });
         });
     </script>
 </body>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attachment;
+use App\Services\DocumentSectionParser;
 use App\Services\OnlyOfficeService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -13,7 +14,8 @@ use Illuminate\Support\Facades\Storage;
 class AttachmentEditorController extends Controller
 {
     public function __construct(
-        private OnlyOfficeService $onlyOfficeService
+        private OnlyOfficeService $onlyOfficeService,
+        private DocumentSectionParser $sectionParser
     ) {}
 
     /**
@@ -60,6 +62,14 @@ class AttachmentEditorController extends Controller
                     $attachment->touch();
 
                     Log::info('Document saved successfully', ['attachment_id' => $attachment->id]);
+
+                    // Sync section content from document to database
+                    $syncResult = $this->sectionParser->syncSectionsFromDocument($attachment);
+
+                    Log::info('Section sync result', [
+                        'attachment_id' => $attachment->id,
+                        'result' => $syncResult,
+                    ]);
                 }
             } catch (\Exception $e) {
                 Log::error('Failed to save document', [

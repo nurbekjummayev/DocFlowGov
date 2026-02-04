@@ -67,7 +67,11 @@ class OnlyOfficeService
      */
     private function generateDocumentKey(Attachment $attachment): string
     {
-        return md5($attachment->id.'_'.$attachment->updated_at->timestamp);
+        // Include attachment ID at the start for plugin to extract
+        // Format: {attachmentId}_{hash}
+        $hash = md5($attachment->id.'_'.$attachment->updated_at->timestamp);
+
+        return $attachment->id.'_'.$hash;
     }
 
     /**
